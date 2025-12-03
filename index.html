@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recetas de Cocina - Yassiel Corella 11B</title>
+  <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/6978/6978163.png" type="image/png">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#112131;
+      --accent:#f6b93b;
+      --text:#e6eef6;
+      --muted:#9fb0c4;
+      --btn:#1f6f8b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--bg), #08111a);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      padding:24px;
+    }
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:22px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      width:66px;height:66px;border-radius:10px;flex:0 0 66px;
+      background: url('https://cdn-icons-png.flaticon.com/512/6978/6978163.png') center/cover no-repeat;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    h1{font-size:20px;margin:0}
+    .meta{font-size:14px;color:var(--muted)}
+    nav{display:flex;gap:10px;align-items:center}
+    .navbtn{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);
+      color:var(--text);padding:8px 12px;border-radius:8px;
+      cursor:pointer;font-weight:600;
+    }
+    main{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+    .card{
+      background:var(--card);
+      padding:18px;border-radius:12px;
+      box-shadow: 0 8px 30px rgba(3,6,10,0.6);
+    }
+    .grid{display:grid;gap:16px;}
+    .recipe{
+      display:flex;gap:14px;
+      align-items:flex-start;
+      padding:12px;border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .recipe img{
+      width:98px;height:72px;object-fit:cover;border-radius:8px;
+      flex:0 0 98px;
+    }
+    .recipe h3{margin:0 0 6px 0;font-size:16px}
+    .small{font-size:13px;color:var(--muted);margin:0}
+    .hero{display:flex;gap:18px;align-items:flex-start;}
+    .hero img{width:320px;border-radius:12px;object-fit:cover;}
+    .hero .info h2{margin:0 0 8px 0;font-size:22px}
+    .info p{color:var(--muted);margin:0 0 12px 0}
+    ul,ol{margin:8px 0 12px 20px;color:var(--text)}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px;}
+    .btn{
+      display:inline-block;padding:8px 12px;border-radius:8px;background:var(--btn);color:white;font-weight:700;
+      text-decoration:none;border:0;cursor:pointer;
+    }
+    @media (max-width:900px){
+      main{grid-template-columns:1fr}
+      .hero img{width:100%;height:auto}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <h1>Recetas de Cocina</h1>
+        <div class="meta">Yassiel Corella — Grado 11B</div>
+      </div>
+    </div>
+    <nav>
+      <button class="navbtn" onclick="showRecipe('pasta')">Pasta Alfredo</button>
+      <button class="navbtn" onclick="showRecipe('tacos')">Tacos</button>
+      <button class="navbtn" onclick="showRecipe('galletas')">Galletas</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card" id="content">
+      <div id="pasta" class="grid recipe-full">
+        <div class="hero">
+          <img src="https://chefgoya.b-cdn.net/wp-content/uploads/2024/11/Receta-de-Pasta-Alfredo-con-Pollo-678x470.png" alt="Pasta Alfredo">
+          <div class="info">
+            <h2>Pasta Alfredo con Pollo 🍝</h2>
+            <p class="small">Rápida, cremosa y perfecta para compartir.</p>
+
+            <h3>Ingredientes</h3>
+            <ul>
+              <li>250 g de pasta (fettuccine o la que prefieras)</li>
+              <li>1 pechuga de pollo en tiras</li>
+              <li>2 cucharadas de mantequilla</li>
+              <li>1 taza de crema de leche</li>
+              <li>½ taza de queso parmesano rallado</li>
+              <li>Sal, pimienta y ajo (opcional)</li>
+            </ul>
+
+            <h3>Pasos</h3>
+            <ol>
+              <li>Cocina la pasta según las instrucciones del paquete.</li>
+              <li>En una sartén, derrite la mantequilla y sofríe el pollo hasta dorar.</li>
+              <li>Agrega sal, pimienta y el ajo picado.</li>
+              <li>Vierte la crema de leche y mezcla.</li>
+              <li>Añade el queso parmesano y revuelve hasta obtener una salsa espesa.</li>
+              <li>Mezcla la pasta con la salsa y sirve caliente.</li>
+            </ol>
+            <a class="btn" href="#recetas">Ver otras recetas</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="tacos" class="grid recipe-full" style="display:none">
+        <div class="hero">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.sb5j3DELNFQX0f_YPxY3cQHaFA?pid=Api&P=0&h=220" alt="Tacos de Carne">
+          <div class="info">
+            <h2>Tacos de Carne 🌮</h2>
+            <p class="small">Clásicos y fáciles de preparar.</p>
+
+            <h3>Ingredientes</h3>
+            <ul>
+              <li>300 g de carne molida de res</li>
+              <li>Tortillas de maíz</li>
+              <li>1 tomate picado</li>
+              <li>½ cebolla picada</li>
+              <li>Lechuga o repollo picado</li>
+              <li>Condimentos: sal, pimienta, comino y paprika</li>
+              <li>Queso rallado (opcional)</li>
+            </ul>
+
+            <h3>Pasos</h3>
+            <ol>
+              <li>Cocina la carne molida en una sartén con un poco de aceite.</li>
+              <li>Agrega la cebolla y cocina hasta que esté transparente.</li>
+              <li>Añade los condimentos y mezcla bien.</li>
+              <li>Calienta las tortillas y arma los tacos con tus ingredientes.</li>
+              <li>Disfruta con tu salsa favorita.</li>
+            </ol>
+            <a class="btn" href="#recetas">Volver a recetas</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="galletas" class="grid recipe-full" style="display:none">
+        <div class="hero">
+          <img src="https://milrecetas.net/wp-content/uploads/2017/08/como-hacer-galletas-de-mantequilla-2.jpg" alt="Galletas">
+          <div class="info">
+            <h2>Galletas Caseras de Mantequilla 🍪</h2>
+            <p class="small">Dulces y perfectas para acompañar un café.</p>
+
+            <h3>Ingredientes</h3>
+            <ul>
+              <li>1 taza de harina</li>
+              <li>½ taza de mantequilla (a temperatura ambiente)</li>
+              <li>½ taza de azúcar</li>
+              <li>1 huevo</li>
+              <li>1 cucharadita de esencia de vainilla</li>
+            </ul>
+
+            <h3>Pasos</h3>
+            <ol>
+              <li>Mezcla la mantequilla con el azúcar hasta que esté cremosa.</li>
+              <li>Agrega el huevo y la vainilla.</li>
+              <li>Incorpora la harina y mezcla hasta formar una masa.</li>
+              <li>Forma bolitas y aplástalas ligeramente sobre una bandeja.</li>
+              <li>Hornea a 180 °C por 10–12 minutos y deja enfriar.</li>
+            </ol>
+            <a class="btn" href="#recetas">Volver a recetas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h3 id="recetas">Otras recetas rápidas</h3>
+        <div class="grid" style="margin-top:12px">
+          <article class="recipe" onclick="showRecipe('pasta')" style="cursor:pointer">
+            <img src="https://chefgoya.b-cdn.net/wp-content/uploads/2024/11/Receta-de-Pasta-Alfredo-con-Pollo-678x470.png" alt="">
+            <div>
+              <h3>Pasta Alfredo</h3>
+              <p class="small">Crema, queso y pollo.</p>
+            </div>
+          </article>
+
+          <article class="recipe" onclick="showRecipe('tacos')" style="cursor:pointer">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.sb5j3DELNFQX0f_YPxY3cQHaFA?pid=Api&P=0&h=220" alt="">
+            <div>
+              <h3>Tacos de Carne</h3>
+              <p class="small">Rápidos y sabrosos.</p>
+            </div>
+          </article>
+
+          <article class="recipe" onclick="showRecipe('galletas')" style="cursor:pointer">
+            <img src="https://milrecetas.net/wp-content/uploads/2017/08/como-hacer-galletas-de-mantequilla-2.jpg" alt="">
+            <div>
+              <h3>Galletas</h3>
+              <p class="small">Para merendar.</p>
+            </div>
+          </article>
+        </div>
+
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:16px 0">
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:13px;color:var(--muted)">Autor</div>
+          <div style="font-weight:700">Yassiel Corella</div>
+          <div style="color:var(--muted)">Grado 11B</div>
+          <a class="btn" href="#" onclick="alert('¡Buen provecho, Yassiel!')">Mensaje</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;text-align:center">
+        <p style="margin:0;color:var(--muted)">© 2025 — Proyecto escolar</p>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:13px">Hecho por <strong>Yassiel Corella</strong> — 11B</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Página creada por <strong>Yassiel Corella</strong> — Grado <strong>11B</strong>. &nbsp;| &nbsp;Recetas: Pasta • Tacos • Galletas
+  </footer>
+
+  <script>
+    function showRecipe(id){
+      // esconder todas las recetas y mostrar la seleccionada
+      const ids = ['pasta','tacos','galletas'];
+      ids.forEach(i=>{
+        const el = document.getElementById(i);
+        if(!el) return;
+        el.style.display = (i === id) ? 'block' : 'none';
+      });
+      // scroll al contenedor de contenido en pantallas pequeñas
+      document.getElementById('content').scrollIntoView({behavior:'smooth'});
+    }
+    // por defecto mostrar pasta
+    showRecipe('pasta');
+  </script>
+</body>
+</html>
